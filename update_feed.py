@@ -41,6 +41,10 @@ def ensure_feed_exists() -> None:
     ET.SubElement(ch, "description").text = SHOW_DESC
     ET.SubElement(ch, f"{{{ITUNES_NS}}}author").text = "Eva"
     ET.SubElement(ch, f"{{{ITUNES_NS}}}explicit").text = "false"
+    owner = ET.SubElement(ch, f"{{{ITUNES_NS}}}owner")
+    ET.SubElement(owner, f"{{{ITUNES_NS}}}name").text = "Eva"
+    ET.SubElement(owner, f"{{{ITUNES_NS}}}email").text = "daiwenyueva@gmail.com" 
+
     ET.SubElement(ch, f"{{{ITUNES_NS}}}image", {"href": f"{BASE_URL}/cover.jpg"})
     ET.SubElement(ch, f"{{{ATOM_NS}}}link", {
         "href": f"{BASE_URL}/feed.xml",
