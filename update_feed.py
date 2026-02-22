@@ -100,6 +100,7 @@ def add_episode(mp3_path: Path, title: str, description: str) -> None:
     ET.SubElement(item, "pubDate").text = now_rfc2822()
     ET.SubElement(item, "enclosure", {
         "url": url,
+	"length": str(mp3_path.stat().st_size),
         "type": "audio/mpeg",
     })
 
